@@ -1,0 +1,1 @@
+{ "timeout": 400000, "steps": [ {"until": "GMChromecast: RESULT", "timeout": 280000}, {"shot": "tests"}, {"until": "GMChromecast: TOUR DONE", "timeout": 90000}, {"shot": "demo"} ] }

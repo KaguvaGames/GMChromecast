@@ -1,0 +1,5 @@
+output/
+source/GMChromecast_gml/extensions/GMChromecast/source/out/
+source/GMChromecast_gml/extensions/GMChromecast/source/third_party/cast_ios/
+*.resource_order
+.vs/

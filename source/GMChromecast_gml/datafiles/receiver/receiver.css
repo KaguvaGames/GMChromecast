@@ -1,0 +1,27 @@
+/* Sizes are in vh, so the page looks the same at 720p, 1080p and in a small browser window. TVs cut off the border of the
+   picture: 5% on every side stays empty. */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { height: 100%; overflow: hidden; background: #14181f; color: #fff; font-family: Roboto, "Segoe UI", Helvetica, Arial, sans-serif; }
+cast-media-player { display: none; }
+body.playing cast-media-player { display: block; }
+body.playing #stage { visibility: hidden; }
+#stage { position: absolute; inset: 0; padding: 5vh 5vw; transition: transform 2s, opacity 2s; }
+#stage.dim { opacity: .35; }
+section { display: none; width: 100%; height: 100%; }
+.idle #idle, .text #text { display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; }
+#idle h1 { font-size: 12vh; font-weight: 700; }
+#idle p { font-size: 4vh; color: #9fb0c3; }
+#text p { font-size: 8vh; overflow-wrap: anywhere; max-height: 100%; }
+.game #game { display: flex; gap: 3vw; align-items: center; }
+#map { display: grid; gap: .8vh; flex: none; width: min(60vw, 138vh); }
+#map div { aspect-ratio: 1; border-radius: 1.2vh; background: #262e3a; color: #66788d; font-size: 2.6vh; display: flex; align-items: center; justify-content: center; transition: background .4s; }
+#map div.owned { color: rgba(0, 0, 0, .55); font-weight: 700; }
+#map div.last { animation: last 1s 3; outline: .5vh solid #fff; }
+@keyframes last { 50% { transform: scale(1.14); } }
+aside { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 3vh; }
+#round { font-size: 3.6vh; color: #9fb0c3; }
+#scores { list-style: none; display: flex; flex-direction: column; gap: 1.4vh; }
+#scores li { display: flex; justify-content: space-between; align-items: center; font-size: 4.6vh; font-weight: 700; padding: 1.6vh 2vh; border-radius: 1.4vh; background: #1d242e; border-left: 1.4vh solid var(--c); }
+#scores li.turn { background: #33404f; }
+#last { font-size: 3.4vh; min-height: 8vh; }
+#media { position: absolute; left: 5vw; bottom: 1.5vh; font-size: 2.4vh; color: #9fb0c3; }

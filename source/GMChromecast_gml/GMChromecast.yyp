@@ -1,0 +1,281 @@
+{
+  "$GMProject": "v1",
+  "%Name": "GMChromecast",
+  "AudioGroups": [
+    {
+      "$GMAudioGroup": "v1",
+      "%Name": "audiogroup_default",
+      "exportDir": "",
+      "name": "audiogroup_default",
+      "resourceType": "GMAudioGroup",
+      "resourceVersion": "2.0",
+      "targets": -1
+    }
+  ],
+  "configs": {
+    "children": [
+      {
+        "children": [],
+        "name": "Autotest"
+      }
+    ],
+    "name": "Default"
+  },
+  "defaultScriptType": 0,
+  "Folders": [
+    {
+      "$GMFolder": "",
+      "%Name": "ExtensionCore",
+      "folderPath": "folders/ExtensionCore.yy",
+      "name": "ExtensionCore",
+      "resourceType": "GMFolder",
+      "resourceVersion": "2.0"
+    },
+    {
+      "$GMFolder": "",
+      "%Name": "GMChromecast",
+      "folderPath": "folders/GMChromecast.yy",
+      "name": "GMChromecast",
+      "resourceType": "GMFolder",
+      "resourceVersion": "2.0"
+    },
+    {
+      "$GMFolder": "",
+      "%Name": "Demo",
+      "folderPath": "folders/Demo.yy",
+      "name": "Demo",
+      "resourceType": "GMFolder",
+      "resourceVersion": "2.0"
+    },
+    {
+      "$GMFolder": "",
+      "%Name": "Objects",
+      "folderPath": "folders/Demo/Objects.yy",
+      "name": "Objects",
+      "resourceType": "GMFolder",
+      "resourceVersion": "2.0"
+    },
+    {
+      "$GMFolder": "",
+      "%Name": "Rooms",
+      "folderPath": "folders/Demo/Rooms.yy",
+      "name": "Rooms",
+      "resourceType": "GMFolder",
+      "resourceVersion": "2.0"
+    },
+    {
+      "$GMFolder": "",
+      "%Name": "Scripts",
+      "folderPath": "folders/Demo/Scripts.yy",
+      "name": "Scripts",
+      "resourceType": "GMFolder",
+      "resourceVersion": "2.0"
+    }
+  ],
+  "ForcedPrefabProjectReferences": [],
+  "IncludedFiles": [
+    {
+      "$GMIncludedFile": "",
+      "%Name": "index.html",
+      "CopyToMask": -1,
+      "filePath": "datafiles/receiver",
+      "name": "index.html",
+      "resourceType": "GMIncludedFile",
+      "resourceVersion": "2.0"
+    },
+    {
+      "$GMIncludedFile": "",
+      "%Name": "receiver.css",
+      "CopyToMask": -1,
+      "filePath": "datafiles/receiver",
+      "name": "receiver.css",
+      "resourceType": "GMIncludedFile",
+      "resourceVersion": "2.0"
+    },
+    {
+      "$GMIncludedFile": "",
+      "%Name": "receiver.js",
+      "CopyToMask": -1,
+      "filePath": "datafiles/receiver",
+      "name": "receiver.js",
+      "resourceType": "GMIncludedFile",
+      "resourceVersion": "2.0"
+    }
+  ],
+  "isEcma": false,
+  "LibraryEmitters": [],
+  "MetaData": {
+    "IDEVersion": "2024.14.4.222"
+  },
+  "name": "GMChromecast",
+  "resources": [
+    {
+      "id": {
+        "name": "ExtensionCore",
+        "path": "extensions/ExtensionCore/ExtensionCore.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "GMChromecast",
+        "path": "extensions/GMChromecast/GMChromecast.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "ExtensionCore_api",
+        "path": "scripts/ExtensionCore_api/ExtensionCore_api.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "ExtensionCore_exports",
+        "path": "scripts/ExtensionCore_exports/ExtensionCore_exports.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "GMChromecast_API",
+        "path": "scripts/GMChromecast_API/GMChromecast_API.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "GMChromecast_Tools",
+        "path": "scripts/GMChromecast_Tools/GMChromecast_Tools.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "scr_demo_ui",
+        "path": "scripts/scr_demo_ui/scr_demo_ui.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "scr_party",
+        "path": "scripts/scr_party/scr_party.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "scr_tv_backends",
+        "path": "scripts/scr_tv_backends/scr_tv_backends.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "obj_tv_app",
+        "path": "objects/obj_tv_app/obj_tv_app.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "obj_tv_menu",
+        "path": "objects/obj_tv_menu/obj_tv_menu.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "obj_party",
+        "path": "objects/obj_party/obj_party.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "obj_tv_remote",
+        "path": "objects/obj_tv_remote/obj_tv_remote.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "obj_tv_tests",
+        "path": "objects/obj_tv_tests/obj_tv_tests.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "rm_tv_start",
+        "path": "rooms/rm_tv_start/rm_tv_start.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "rm_tv_menu",
+        "path": "rooms/rm_tv_menu/rm_tv_menu.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "rm_party",
+        "path": "rooms/rm_party/rm_party.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "rm_tv_remote",
+        "path": "rooms/rm_tv_remote/rm_tv_remote.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "rm_tv_tests",
+        "path": "rooms/rm_tv_tests/rm_tv_tests.yy"
+      }
+    }
+  ],
+  "resourceType": "GMProject",
+  "resourceVersion": "2.0",
+  "RoomOrderNodes": [
+    {
+      "roomId": {
+        "name": "rm_tv_start",
+        "path": "rooms/rm_tv_start/rm_tv_start.yy"
+      }
+    },
+    {
+      "roomId": {
+        "name": "rm_tv_menu",
+        "path": "rooms/rm_tv_menu/rm_tv_menu.yy"
+      }
+    },
+    {
+      "roomId": {
+        "name": "rm_party",
+        "path": "rooms/rm_party/rm_party.yy"
+      }
+    },
+    {
+      "roomId": {
+        "name": "rm_tv_remote",
+        "path": "rooms/rm_tv_remote/rm_tv_remote.yy"
+      }
+    },
+    {
+      "roomId": {
+        "name": "rm_tv_tests",
+        "path": "rooms/rm_tv_tests/rm_tv_tests.yy"
+      }
+    }
+  ],
+  "templateType": "game",
+  "TextureGroups": [
+    {
+      "$GMTextureGroup": "",
+      "%Name": "Default",
+      "autocrop": true,
+      "border": 2,
+      "compressFormat": "bz2",
+      "customOptions": "",
+      "directory": "",
+      "groupParent": null,
+      "isScaled": true,
+      "loadType": "default",
+      "mipsToGenerate": 0,
+      "name": "Default",
+      "resourceType": "GMTextureGroup",
+      "resourceVersion": "2.0",
+      "targets": -1
+    }
+  ]
+}

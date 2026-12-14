@@ -1,0 +1,103 @@
+[gml_api]
+module GMChromecast;
+
+// GMChromecast: Google Cast for GameMaker, so a game on a phone or in a browser can use the TV as a second screen.
+//   Android: Cast Application Framework 22.3.1 (Java)      iOS: Cast SDK 4.8.6 (Objective-C++)
+//   HTML5:   Cast Web Sender (GMChromecast.js)             Windows, macOS, Linux: no Cast, only the simulated TV
+//
+// This file only declares the enums and five raw functions. The public API (chromecast_*) is the GML script
+// GMChromecast_Tools, documented in docs/GMChromecast.md. It owns the requests (every callback answers exactly once), the
+// events, the state and the simulated TV, so all platforms behave the same; a platform only carries out commands.
+// GMAirPlay has the same enums with the same values, so that one game can use both.
+
+// 0 = accepted. In callbacks: result.code
+[global, bind = typed_gml]
+enum ChromecastError : int32
+{
+    Ok = 0,
+    NotInitialized = -1,    // call chromecast_init first
+    NotSupported = -2,      // not on this platform (chromecast_last_error says why)
+    InvalidArgument = -3,
+    AlreadyInitialized = -4,
+    NotConnected = -5,      // needs a session with a TV
+    Busy = -6,              // a connect or disconnect is still running
+    Cancelled = -7,         // the player closed the picker, or chromecast_shutdown came first
+    DeviceNotFound = -8,
+    TooLarge = -9,          // a message over 64 KB
+    Timeout = -10,          // no answer for 30 seconds
+    NetworkError = -11,     // the connection to the TV failed or was lost
+    MediaError = -12,       // the TV could not load or play it
+    NoMedia = -13,          // nothing is loaded
+    PlatformMissing = -14,  // Android: Google Play services is missing or too old. HTML5: this browser has no Cast
+    ReceiverError = -15,    // the receiver could not be started (wrong app ID, or the TV is not registered for testing)
+    SdkError = -100         // result.sdk_code and result.error say what
+}
+
+[global, bind = typed_gml]
+enum ChromecastState : int32
+{
+    NotReady = 0,           // not initialized
+    NoDevices = 1,          // ready, no TV found (yet)
+    Available = 2,          // at least one TV found
+    Connecting = 3,
+    Connected = 4,
+    Suspended = 5           // connection lost for the moment; the SDK is trying to get it back
+}
+
+// event.type
+[global, bind = typed_gml]
+enum ChromecastEvent : int32
+{
+    StateChanged = 0,       // state, previous
+    DevicesChanged = 1,     // devices
+    SessionStarted = 2,     // device
+    SessionResumed = 3,     // device. The connection is back, or the game was started again while the TV was still on
+    SessionSuspended = 4,   // device
+    SessionEnded = 5,       // device, code, error
+    SessionFailed = 6,      // device, code, error
+    MessageReceived = 7,    // text, data (the JSON in it, or undefined), channel
+    MediaStatus = 8,        // status (chromecast_media_get_status)
+    VolumeChanged = 9,      // volume, muted
+    // 10 ScreenConnected and 11 ScreenDisconnected exist only in AirplayEvent
+    SimulatedPage = 12      // connected. Simulated TV only: a receiver page opened or closed in a browser here
+}
+
+// status.state
+[global, bind = typed_gml]
+enum ChromecastMedia : int32
+{
+    None = 0,               // nothing loaded
+    Loading = 1,
+    Playing = 2,
+    Paused = 3,
+    Buffering = 4,
+    Ended = 5,
+    Failed = 6
+}
+
+// What chromecast_has() answers about
+[global, bind = typed_gml]
+enum ChromecastFeature : int32
+{
+    Picker = 1,             // the system's "choose a TV" window
+    DeviceList = 2,         // chromecast_devices_get and chromecast_connect (not in a browser)
+    Messages = 4,
+    Screen = 8,             // never here: GMAirPlay
+    Media = 16,
+    Volume = 32,            // the TV's own volume can be set
+    Resume = 64
+}
+
+[global, bind = typed_gml]
+function __chromecast_get_platform() : string;
+// Whether this device can cast (false also while it is not known yet)
+[global, bind = typed_gml]
+function __chromecast_is_supported() : bool;
+// options: JSON { app_id, channel, resume, stop_on_exit } or { simulate: true }. on_event(json) gets everything that happens
+[global, bind = typed_gml]
+function __chromecast_start(options : string, on_event : func) : int32;
+// request: answered by a "response" event with the same number. name and data (JSON): see docs/PLATFORMS.md
+[global, bind = typed_gml]
+function __chromecast_command(request : real, name : string, data : string) : int32;
+[global, bind = typed_gml]
+function __chromecast_stop() : int32;

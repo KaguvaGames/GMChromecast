@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<!-- The receiver: the web page that runs on the TV. Change it as you like and host this folder on any HTTPS server;
+     docs/RECEIVER.md explains how. The game's data arrives in receiver.js. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<title>Game on TV</title>
+<link rel="stylesheet" href="receiver.css">
+</head>
+<body>
+<cast-media-player id="player"></cast-media-player>
+<main id="stage" class="idle">
+  <section id="idle"><h1>Ready</h1><p id="idle_text">Waiting for the game</p></section>
+  <section id="text"><p id="text_text"></p></section>
+  <section id="game">
+    <div id="map"></div>
+    <aside>
+      <p id="round"></p>
+      <ol id="scores"></ol>
+      <p id="last"></p>
+    </aside>
+  </section>
+</main>
+<div id="media"></div>
+<script src="receiver.js"></script>
+</body>
+</html>

@@ -82,3 +82,8 @@ change it and how to publish it: [docs/RECEIVER.md](docs/RECEIVER.md).
 
 GMChromecast: free to use, also in games you sell. Your game's credits must say "Uses GMChromecast by Kaguva Games". See [LICENSE](LICENSE).
 The Google Cast SDKs come from Google when you build and have their own terms.
+
+## Support
+
+GMChromecast is free, also in games that you sell (see the licence). If it helps your game, you can support Kaguva Games
+on Ko-fi: https://ko-fi.com/kaguva. Tips pay for new extensions and test devices. They are never required.

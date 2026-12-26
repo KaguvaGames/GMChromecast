@@ -20,6 +20,19 @@ Its sister [GMAirPlay](../GMAirPlay) has the same functions, events and values (
 Windows, macOS and Linux can't cast: Google's terms rule out a sender without its SDK, and there is no SDK for them. Details:
 [docs/PLATFORMS.md](docs/PLATFORMS.md).
 
+## When to use it
+
+**A good choice for:**
+
+- Board and party games where phones or a browser keep private cards and a Google Cast TV shows the table.
+- Playing a film or music from a web address on the TV, with no TV page of your own.
+
+**Better with something else:**
+
+- Fast action on the TV: the TV shows a web page you write and feed with messages, so a computer on a cable is simpler.
+- Games on Windows, Mac or Linux: they can't cast. For phones as controllers of a computer game, use GMPhoneController.
+- A release soon: it has never run with a real TV, and game data needs a Google registration (5 US dollars, once).
+
 ## Quick start
 
 1. Put these in your game: the extensions `GMChromecast` and `ExtensionCore`, the scripts `GMChromecast_API`, `GMChromecast_Tools`,

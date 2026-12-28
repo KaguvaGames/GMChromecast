@@ -636,3 +636,137 @@ step(function()
 });
 mock = false;
 held = -1;
+
+// ------------------------------------------------------------------------------- configuration RealTV: a real TV
+// Only in the RealTV configuration, on Android: finds the Cast devices in the Wi-Fi, connects to the first one with
+// Google's Default Media Receiver, plays a 10-second public clip, pauses, seeks, changes the volume and mute a little and
+// puts them back, then ends the session. It shows on that TV: run it only when the person at the TV wants it.
+#macro TV_REAL_CLIP "https://test-videos.co.uk/vids/bigbuckbunny/mp4/h264/720/Big_Buck_Bunny_720_10s_5MB.mp4"
+if (TV_REAL_TV)
+{
+    steps = [];
+    real_device = undefined;
+    vol0 = 0.5; mute0 = false;
+    step(function()
+    {
+        log("GMChromecast " + GMCHROMECAST_VERSION + ", " + chromecast_get_version() + ", os " + string(os_type) + ", REAL TV test");
+        if (!check(os_type == os_android && chromecast_is_supported(), "Google Cast is there (Android, Google Play services)")) { steps = []; return true; }
+        equal(chromecast_init({}, listen), ChromecastError.Ok, "init with the Default Media Receiver");
+        equal(chromecast_discovery_start(), ChromecastError.Ok, "discovery_start");
+        return true;
+    });
+    step(function()
+    {
+        var _list = chromecast_devices_get();
+        if ((array_length(_list) == 0 && real_time() < 60) || real_time() < 8) return false;   // a few seconds more for the others
+        for (var _i = 0; _i < array_length(_list); _i++) log("device: " + string(_list[_i]));
+        if (!check(array_length(_list) > 0, "a Cast device in the Wi-Fi (" + string(array_length(_list)) + ")")) { steps = []; return true; }
+        equal(chromecast_get_state(), ChromecastState.Available, "state Available");
+        real_device = _list[0];
+        clear();
+        equal(chromecast_connect(real_device.device_id, answer("connect")), ChromecastError.Ok, "connect to " + string(real_device[$ "name"]));
+        return true;
+    });
+    step(function()
+    {
+        if (!chromecast_is_connected() && answered("connect") == undefined && real_time() < 45) return false;
+        if (!chromecast_is_connected() && real_time() < 45) return false;
+        answers_are(["connect"], ChromecastError.Ok, "real TV");
+        var _e = find_event(ChromecastEvent.SessionStarted);
+        check(_e != undefined, "SessionStarted" + (_e == undefined ? "" : ": " + string(_e.device)));
+        if (!check(chromecast_is_connected(), "connected")) { steps = []; return true; }
+        vol0 = chromecast_volume_get(); mute0 = chromecast_mute_get();
+        log("the TV's volume " + string(vol0) + ", muted " + string(mute0));
+        clear();
+        equal(chromecast_media_load(TV_REAL_CLIP, { title: "GMChromecast test", subtitle: "Big Buck Bunny (Blender Foundation)" }, answer("load")), ChromecastError.Ok, "media_load");
+        return true;
+    });
+    step(function()
+    {
+        var _m = chromecast_media_get_status();
+        if (_m.state != ChromecastMedia.Playing && real_time() < 30) return false;
+        answers_are(["load"], ChromecastError.Ok, "real TV");
+        check(_m.state == ChromecastMedia.Playing, "playing: " + string(_m));
+        return true;
+    });
+    step(function()
+    {
+        if (real_time() < 3) return false;
+        clear();
+        chromecast_media_pause(answer("pause"));
+        return true;
+    });
+    step(function()
+    {
+        var _m = chromecast_media_get_status();
+        if (_m.state != ChromecastMedia.Paused && real_time() < 10) return false;
+        answers_are(["pause"], ChromecastError.Ok, "real TV");
+        check(_m.state == ChromecastMedia.Paused, "paused at " + string(_m.position) + " s of " + string(_m.duration));
+        clear();
+        chromecast_media_seek(5, answer("seek"));
+        return true;
+    });
+    step(function()
+    {
+        if (answered("seek") == undefined && real_time() < 10) return false;
+        if (real_time() < 2) return false;
+        answers_are(["seek"], ChromecastError.Ok, "real TV");
+        near(chromecast_media_get_status().position, 5, 1, "position after seek");
+        clear();
+        chromecast_volume_set(max(0, vol0 - 0.05), answer("volume"));
+        return true;
+    });
+    step(function()
+    {
+        if (abs(chromecast_volume_get() - max(0, vol0 - 0.05)) > 0.01 && real_time() < 8) return false;
+        answers_are(["volume"], ChromecastError.Ok, "real TV");
+        near(chromecast_volume_get(), max(0, vol0 - 0.05), 0.01, "the TV reports the new volume");
+        clear();
+        chromecast_volume_set(vol0, answer("volume back"));
+        chromecast_mute_set(!mute0, answer("mute"));
+        return true;
+    });
+    step(function()
+    {
+        if (chromecast_mute_get() == mute0 && real_time() < 8) return false;
+        answers_are(["volume back", "mute"], ChromecastError.Ok, "real TV");
+        equal(chromecast_mute_get(), !mute0, "the TV reports mute");
+        clear();
+        chromecast_mute_set(mute0, answer("mute back"));
+        chromecast_message_send({ type: "ping", n: 1 }, answer("message"));
+        return true;
+    });
+    step(function()
+    {
+        if ((answered("message") == undefined || chromecast_mute_get() != mute0) && real_time() < 10) return false;
+        answers_are(["mute back"], ChromecastError.Ok, "real TV");
+        equal(chromecast_mute_get(), mute0, "mute back as it was");
+        near(chromecast_volume_get(), vol0, 0.01, "volume back as it was");
+        var _r = answered("message");
+        // the Default Media Receiver has no game channel: any one answer is right, it must not hang
+        check(_r != undefined, "a message to the Default Media Receiver gets one answer" + (_r == undefined ? "" : ": " + string(_r.code) + " " + _r.error));
+        chromecast_media_play(answer("play"));
+        return true;
+    });
+    step(function()
+    {
+        var _m = chromecast_media_get_status();
+        if (_m.state != ChromecastMedia.Ended && _m.state != ChromecastMedia.None && real_time() < 25) return false;
+        answers_are(["play"], ChromecastError.Ok, "real TV");
+        check(_m.state == ChromecastMedia.Ended || _m.state == ChromecastMedia.None, "the clip played to its end: " + string(_m));
+        clear();
+        chromecast_disconnect(true, answer("disconnect"));
+        return true;
+    });
+    step(function()
+    {
+        if (find_event(ChromecastEvent.SessionEnded) == undefined && real_time() < 15) return false;
+        check(find_event(ChromecastEvent.SessionEnded) != undefined, "SessionEnded");
+        answers_are(["disconnect"], ChromecastError.Ok, "real TV");
+        check(!chromecast_is_connected(), "not connected");
+        chromecast_discovery_stop();
+        chromecast_shutdown();
+        return true;
+    });
+}
+

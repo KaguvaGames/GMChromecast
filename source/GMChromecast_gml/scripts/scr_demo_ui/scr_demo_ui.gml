@@ -2,6 +2,9 @@
 
 #macro TV_AUTOTEST false
 #macro Autotest:TV_AUTOTEST true
+#macro RealTV:TV_AUTOTEST true
+#macro TV_REAL_TV false
+#macro RealTV:TV_REAL_TV true
 
 #macro UI_BACK $1F1814
 #macro UI_DARK $3A2E26

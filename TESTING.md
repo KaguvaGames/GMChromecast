@@ -28,6 +28,17 @@ also opens the sample receiver page in a real browser (a small Perl stand-in on 
 
 You need a TV with Google Cast and a phone in the same Wi-Fi. Steps 1 to 5 need no account.
 
+**Which devices:** anything with Google Cast built in: a Chromecast (any generation, also with Google TV), a Google TV Streamer, a TV with
+Google TV or Android TV (Sony, TCL, Hisense, Philips...), and many other TVs with "Chromecast built-in" (some Vizio, LG and Samsung
+models list it; check the TV's settings). Nest Hub screens play the film too. Nest or Google Home speakers have no screen: only sound,
+so they don't test the second screen. The phone and the TV must be in the same Wi-Fi, and a guest network or "AP isolation" stops them
+finding each other.
+
+**The automatic test with a real TV:** `tools/android/build_apk.ps1 -Config RealTV`. The APK finds the Cast devices, connects to the first one
+with Google's Default Media Receiver (no account, no registration), plays a 10-second public clip, pauses, seeks, lowers the volume by 5%
+and mutes for a moment (then puts both back), ends the session and writes `RESULT` to the log. It needs no tap, so turn on only the TV
+you want it to use. Game data on the TV (step 6) needs your own receiver ID.
+
 1. Install the demo on the phone. iOS asks for the local network: allow it.
 2. Demo > Remote control. The Cast button appears at the top right when a TV is found. Tap it and choose the TV.
 3. Expect `Connected to <your TV>` in the log, and Google's player on the TV.
@@ -47,5 +58,6 @@ You need a TV with Google Cast and a phone in the same Wi-Fi. Steps 1 to 5 need 
 | iOS, build only | on the Mac `bash tools/mac/ios_build.sh`; it fetches Google's SDK the first time |
 | HTML5 | `bash tools/web/run_web.sh <out folder>` |
 | Android | `tools/android/build_apk.ps1 -Config Autotest`, then install the APK: the test starts by itself |
+| Android, real TV | `tools/android/build_apk.ps1 -Config RealTV` (see above) |
 
 In the demo, **Tests** runs the same thing. Results are in `gmchromecast_autotest_log.txt` in the save folder.

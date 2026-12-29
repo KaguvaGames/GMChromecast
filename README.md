@@ -4,7 +4,7 @@ A Chromecast, or a TV with Google Cast, as a GameMaker game's second screen. Fin
 play video and music there, set the volume, and come back to a running session. One GML API (`chromecast_*`) on Android, iOS and HTML5, and a
 **simulated TV** on every platform, so most of a game can be made without one.
 
-Its sister [GMAirPlay](../GMAirPlay) has the same functions, events and values (`airplay_*`). How to support both: [docs/BOTH.md](docs/BOTH.md).
+Its sister [GMAirPlay](https://github.com/KaguvaGames/GMAirPlay) has the same functions, events and values (`airplay_*`). How to support both: [docs/BOTH.md](docs/BOTH.md).
 
 **It has never run with a real TV.** What was checked, and what you need to check: [TESTING.md](TESTING.md).
 

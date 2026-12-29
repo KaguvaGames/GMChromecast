@@ -93,10 +93,10 @@ change it and how to publish it: [docs/RECEIVER.md](docs/RECEIVER.md).
 `source/GMChromecast_gml`. **Party map:** two to four players pass one phone. Each sees only their own cards; the TV shows the map and the scores.
 **Remote control:** a film, the volume, and messages. **Tests:** the autotest. The film's address is Google's public sample; replace it if it goes away.
 
-GMChromecast: free to use, also in games you sell. Your game's credits must say "Uses GMChromecast by Kaguva Games". See [LICENSE](LICENSE).
+GMChromecast: free to use, also in games you sell. Your game's credits must say "Uses GMChromecast by Kaguva". See [LICENSE](LICENSE).
 The Google Cast SDKs come from Google when you build and have their own terms.
 
 ## Support
 
-GMChromecast is free, also in games that you sell (see the licence). If it helps your game, you can support Kaguva Games
+GMChromecast is free, also in games that you sell (see the licence). If it helps your game, you can support Kaguva
 on Ko-fi: https://ko-fi.com/kaguva. Tips pay for new extensions and test devices. They are never required.
